@@ -1,0 +1,15 @@
+<div class="container mt-5">
+  <h1>Ajouter un nouveau restaurant</h1>
+
+  <%= simple_form_for(@restaurant) do |f| %>
+    <%= f.input :name, label: "Nom du restaurant" %>
+    <%= f.input :address, label: "Adresse" %>
+    <%= f.input :phone_number, label: "Téléphone" %>
+    <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Choisissez une catégorie" %>
+
+    <%= f.button :submit, "Créer le restaurant", class: "btn btn-primary" %>
+  <% end %>
+
+  <hr>
+  <%= link_to "Retour à la liste", restaurants_path %>
+</div>
